@@ -1,0 +1,474 @@
+/* Winter overrides use the existing UI and component tokens. */
+html[data-design="winter"][data-season] {
+  color-scheme: dark;
+  --bg: #0a1424;
+  --surface: #17283e;
+  --surface2: #21354e;
+  --border: #91b1d447;
+  --primary: #a7d8ff;
+  --pri-dim: #294866;
+  --text: #f2f7ff;
+  --muted: #bfcede;
+  --gold: #ffd494;
+  --gold-dim: #493a2a;
+  --red: #ffaaa9;
+  --red-dim: #492b38;
+  --r: 17px;
+  --r-sm: 11px;
+  --shadow: 0 10px 26px #03091055;
+  --winter-glass: linear-gradient(145deg, #20344ee0, #101d31eb);
+  --winter-chrome: linear-gradient(135deg, #1d304bea, #0e1b2ee8);
+  --winter-solid: #15263c;
+  --winter-glint: #c0e0ff20;
+  --winter-frost: radial-gradient(ellipse at 0 0, #b9dcfa2b, transparent 50%),
+                  radial-gradient(ellipse at 100% 100%, #9bc6f323, transparent 43%);
+  --winter-photo-shade: linear-gradient(0deg, #081425fb, #0b192775 53%, #10243c12);
+  --winter-wall: url("winter/backdrop.webp");
+  --winter-hero: url("winter/hero.webp");
+  --winter-shop: url("winter/market.webp");
+  --winter-road: url("winter/taxi.webp");
+  --winter-delivery: url("winter/delivery.webp");
+  --winter-square: url("winter/square.webp");
+  --winter-work: url("winter/work.webp");
+  --wood-panel: var(--winter-glass);
+  --wood-raised: linear-gradient(148deg, #2c4460, #1b2e47);
+  --wood-action: linear-gradient(148deg, #37638f, #26476d);
+  --season-field: #101e30;
+  --season-nav: #102037;
+  --season-nav-text: var(--text);
+  --season-action: #365f89;
+  --season-action-text: var(--text);
+  --season-secondary: var(--gold);
+  --season-secondary-soft: var(--gold-dim);
+  --season-danger: var(--red);
+  --season-danger-soft: var(--red-dim);
+  --season-pattern: none;
+  --season-line: var(--border);
+  --season-radius: var(--r);
+  --kp-fern: #abd7fa;
+  --kp-emerald: #78bcea;
+  --kp-dusk: #a7c2e0;
+  --v8-green: var(--primary);
+  --v8-dark: var(--winter-solid);
+  --v8-line: var(--border);
+  --v8-soft: #97c0f014;
+}
+
+html[data-design="winter"][data-season] body { background: var(--bg) !important; }
+html[data-design="winter"] #woodBackdrop {
+  background: linear-gradient(175deg, #0711202e, #07112086), var(--winter-wall) center / cover no-repeat;
+}
+html[data-design="winter"] :focus-visible { outline-color: var(--primary) !important; }
+html[data-design="winter"] :is(input, select, textarea, progress) { accent-color: var(--primary); }
+html[data-design="winter"] ::selection { background: #a7d8ff; color: #102037; }
+
+/* Search, resident controls and navigation. */
+html[data-design="winter"][data-season] :is(#gHeader, #bottomNav) {
+  background: var(--winter-frost), var(--winter-chrome) !important;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px var(--winter-glint), 0 14px 36px #02091177;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html[data-design="winter"] #gHeader .header-actions,
+html[data-design="winter"] .wood-nav-brand { border-color: var(--border); }
+html[data-design="winter"] .wood-nav-brand strong,
+html[data-design="winter"] #gHeader .brand-lockup strong { color: #d7ecff; }
+html[data-design="winter"] :is(.wood-nav-brand, .brand-lockup) img {
+  filter: grayscale(1) brightness(1.4) drop-shadow(0 0 9px #a4d8ff55);
+}
+html[data-design="winter"] #gHeader .h-avatar { border-radius: 11px !important; }
+html[data-design="winter"] :is(#gHeader .h-avatar, #profile .p-av, #visitorProfile .p-av) { border-color: #95b6d6 !important; }
+html[data-design="winter"] #gHeader .h-bal {
+  background: linear-gradient(145deg, #584733bc, #302b32ed) !important;
+  border-color: #f7c98160 !important;
+}
+html[data-design="winter"] #gHeader .h-bal .wood-icon { color: var(--gold); }
+html[data-design="winter"] #gHeader .h-notify[aria-pressed="true"] { background: var(--pri-dim); }
+html[data-design="winter"] .wood-search-open {
+  background: linear-gradient(120deg, #8fb6e024, #9cbee610);
+  color: var(--muted);
+  border-color: var(--border);
+}
+html[data-design="winter"] .wood-search-open:hover,
+html[data-design="winter"] .kapani-appearance-control:hover { border-color: var(--primary); }
+html[data-design="winter"] .wood-search-open kbd { color: var(--muted); }
+html[data-design="winter"] .kapani-appearance-control { background: #86afd319; }
+html[data-design="winter"] #bottomNav .bn-item { color: var(--muted); }
+html[data-design="winter"][data-season] #bottomNav .bn-item:is(.sel, :hover),
+html[data-design="winter"] body:has(#taxi.active) #bottomNav .wood-taxi-nav {
+  background: linear-gradient(135deg, #42688b8c, #2947668c) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 0 0 1px #acd9ff4d;
+}
+html[data-design="winter"] #bottomNav .bn-item.sel svg { color: var(--primary); }
+html[data-design="winter"] #bottomNav #bnMore { background: transparent; box-shadow: none; }
+
+@media (min-width: 1080px) {
+  html[data-design="winter"] #gHeader,
+  html[data-design="winter"] #bottomNav { top: 12px; }
+  html[data-design="winter"] #bottomNav { bottom: 12px; padding: 14px 11px; }
+  html[data-design="winter"] #bottomNav .wood-taxi-nav { display: flex; }
+  html[data-design="winter"] #bottomNav #bnMore { margin-top: auto; }
+  html[data-design="winter"] #mainApp,
+  html[data-design="winter"]:has(#messages.section.active) #mainApp.page-wrap { padding-top: 96px; }
+}
+@media (min-width: 651px) and (max-width: 1079px) {
+  html[data-design="winter"] #bottomNav #bnMore { background: var(--winter-solid); }
+}
+
+/* App surfaces, renderers and dialogs. */
+html[data-design="winter"][data-season] :is(
+  .card, .stat-box, .status-card, .work-order, .task-group, .market-card,
+  .biz-card, .cart-card, .order-card, .rent-card, .service-group, .mayor-heading,
+  .mayor-overview-lead, .mayor-resident-card, .wood-steps, .wood-taxi-help,
+  .profile-header, .season-picker
+) {
+  color: var(--text) !important;
+  background: var(--wood-panel) !important;
+  border-color: var(--border) !important;
+  box-shadow: inset 0 1px var(--winter-glint), var(--shadow) !important;
+}
+html[data-design="winter"][data-season] :is(
+  .item-row, .cart-item, .order-item, .rent-row, .total-row, .biz-role-row,
+  .notif-item, .dm-user-row, .lb-row, .task-item, .taxi-info-box, .delivery-choice-box,
+  .wood-push-setting, .wood-wall-composer, .wood-taxi-strip, .kp-subscription-gift,
+  .wood-source-buttons, .mayor-tabs, .mayor-search, .season-choice, .v9-profile-more,
+  .mayor-queue-grid button, .mayor-resident-actions button, .v8-listing-photo,
+  .v8-category, #v8ProfessionBody
+) {
+  background: #243953aa !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-design="winter"][data-season] :is(
+  .card-title, .mayor-section-heading h2, .wood-page-heading h1, .kp-section-title,
+  .section-title, .service-group-heading h2
+) { color: var(--text) !important; }
+html[data-design="winter"] .wood-page-heading h1 { text-shadow: 0 2px 18px #050a15; }
+html[data-design="winter"] .wood-page-heading p { color: var(--muted); }
+html[data-design="winter"][data-season] :is(input:not([type=range],[type=checkbox],[type=radio],[type=file]), select, textarea, #market #v8MarketSearch) {
+  background: var(--season-field) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+html[data-design="winter"][data-season] input:is([type=checkbox],[type=radio]) {
+  background: var(--winter-solid) !important;
+  border-color: var(--border) !important;
+}
+html[data-design="winter"][data-season] :is(input,textarea)::placeholder { color: #a9bcd3 !important; }
+html[data-design="winter"][data-season] :is(.btn-primary, .auth-submit, .btn-primary:hover:not(:disabled)) {
+  color: var(--text) !important;
+  background: var(--wood-action) !important;
+  border-color: #8bbceda3 !important;
+  box-shadow: inset 0 1px var(--winter-glint), 0 4px 13px #050e1e88 !important;
+}
+html[data-design="winter"][data-season] .btn-primary:hover:not(:disabled) { filter: brightness(1.13); }
+html[data-design="winter"][data-season] .btn-ghost {
+  background: var(--wood-raised) !important;
+  border-color: var(--border) !important;
+}
+html[data-design="winter"][data-season] .btn-gold {
+  background: linear-gradient(145deg, #684c30, #3b2c29) !important;
+  border-color: #e5b77591 !important;
+  color: #ffebcb !important;
+}
+html[data-design="winter"][data-season] :is(
+  .msg-tab.active, .market-tab.active, .biz-tab.active, .news-tab.active,
+  .wood-source-buttons .btn[aria-pressed="true"], .event-switch button[aria-pressed="true"]
+) {
+  background: var(--wood-action) !important;
+  border-color: #9ec5ec8c !important;
+  color: var(--text) !important;
+}
+html[data-design="winter"][data-season] :is(
+  .wood-search, .user-profile-sheet, .v8-sheet, .history-sheet, .sections-drawer-panel,
+  .kapani-customizer-sheet, .kapani-forest-dialog, .kp-tour-panel, .kp-tour-bubble,
+  #firstPushPrompt > .kp-tour-push-card, #notifPopup, .modal-content,
+  #giftSubModal > div, #passportModal > div, #passportFormModal > div,
+  #atmRequestModal > div, #bizApplyModal > div, #bizDeleteRequestModal > div,
+  #dayGroupFormModal > div, #raceFormModal > div, #scooterExamModal > div
+) {
+  background: var(--winter-frost), linear-gradient(145deg, #263e5af7, #101e32fa) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 1px var(--winter-glint), 0 20px 50px #010714aa !important;
+}
+html[data-design="winter"] :is(.sections-drawer-backdrop, .kp-tour-push-overlay),
+html[data-design="winter"] .wood-search::backdrop { background: #050c18d9; }
+html[data-design="winter"] #kpV8Sheet.v8-overlay,
+html[data-design="winter"] :is(#userProfileModal, #historyModal, #frozenOverlay) { background: #050c18ea !important; }
+html[data-design="winter"] :is(.kp-tour-bubble, .kp-tour-push-card) :is(p, .kp-tour-brand, .kp-tour-progress > span, .kp-tour-skip, .kp-tour-back) { color: var(--muted); }
+html[data-design="winter"] :is(.kp-tour-label, .kp-tour-push-kicker) { color: var(--primary) !important; }
+html[data-design="winter"] :is(.kp-tour-next, .kp-tour-push-allow) {
+  background: linear-gradient(135deg, #b9e3ff, #87badf);
+  color: #11273d;
+  box-shadow: 0 8px 28px #659bcc3d;
+}
+html[data-design="winter"] :is(.kp-tour-brand-dot, .kp-tour-track > span, .kp-tour-push-orb > span, .kp-tour-push-orb > span::after) { background: var(--primary); }
+html[data-design="winter"] .kp-tour-push-orb > span::before { border-color: var(--primary); }
+html[data-design="winter"] :is(.kp-tour-push-orb, .kp-tour-push-later) {
+  color: var(--muted);
+  background: var(--wood-raised);
+  border-color: var(--border);
+}
+html[data-design="winter"] :is(.kp-tour-bubble .kp-tour-bottom, .kp-tour-spotlight) { border-color: var(--border); }
+html[data-design="winter"] .kp-tour-spotlight {
+  box-shadow: 0 0 0 110vmax #030b16db, 0 0 0 5px #a7d8ff29, inset 0 0 20px #93caff22;
+}
+html[data-design="winter"] :is(.wood-search-results, .sections-drawer-links) button {
+  background: var(--wood-raised);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-design="winter"] :is(.sections-drawer-links, .mayor-tabs, .mayor-queue-grid) button:hover {
+  background: var(--pri-dim);
+  color: var(--text);
+}
+
+html[data-design="winter"] #messages .msg-panel .card { border-color: var(--border) !important; }
+html[data-design="winter"] #messages :is(#chatMessages,#dmMessages),
+html[data-design="winter"] #newsDiscussionMessages {
+  background: #0f1c2ed9;
+  border-color: var(--border);
+  scrollbar-color: #7898ba transparent;
+}
+html[data-design="winter"][data-season] :is(#chatMessages,#dmMessages,#newsDiscussionMessages) .chat-bubble:not([class*="chat-bubble-"]) {
+  background: var(--wood-raised) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+html[data-design="winter"][data-season] :is(#chatMessages,#dmMessages,#newsDiscussionMessages) .me .chat-bubble:not([class*="chat-bubble-"]) {
+  background: var(--wood-action) !important;
+}
+html[data-design="winter"] :is(#chatMessages,#dmMessages) .chat-av {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+html[data-design="winter"] .v8-message-menu { color: var(--muted) !important; }
+html[data-design="winter"] :is(.v8-message-reply, .v8-reactions .mine, .reply-quote) {
+  background: #97c0f022;
+  border-color: var(--primary);
+}
+html[data-design="winter"] :is(table, thead, th, td) { border-color: var(--border); }
+html[data-design="winter"] thead { background: #20344e; }
+html[data-design="winter"] :is(.wood-point-letter, .wood-steps span) { border-color: var(--border); }
+html[data-design="winter"] .wood-steps li { color: var(--muted); }
+html[data-design="winter"] .wood-steps li[aria-current] { color: var(--text); }
+html[data-design="winter"] .wood-steps li[aria-current] span,
+html[data-design="winter"] #taxi :is(.wood-point-letter,.taxi-point-row .wood-point-letter) {
+  background: #315875;
+  color: #edf8ff;
+  border-color: #93bed992;
+  box-shadow: 0 0 14px #60a9e53b;
+}
+html[data-design="winter"] #taxi .wood-taxi-stops .wood-point-letter::after { border-color: var(--primary); }
+html[data-design="winter"] #taxi .taxi-point-row:nth-of-type(2) .wood-point-letter { background: #426985; }
+html[data-design="winter"] #taxi .taxi-point-row { background: #233c56aa; }
+html[data-design="winter"] :is(#taxi #taxiMap, .wood-route-summary) {
+  background: #20364d;
+  border-color: var(--border);
+}
+html[data-design="winter"] #taxi .taxi-point-btn,
+html[data-design="winter"] #bank .wood-pill {
+  background: var(--wood-raised);
+  border-color: var(--border);
+  color: var(--primary);
+}
+html[data-design="winter"] #deliveryOrderPage .wood-delivery-address-title { border-color: var(--border); }
+html[data-design="winter"] #bank #savingsRateDisplay { color: var(--primary) !important; }
+html[data-design="winter"][data-season] #tasks .task-reward {
+  color: #ffebc9 !important;
+  border-color: #f6ca873b;
+  background: #ffbe7323;
+}
+html[data-design="winter"] #kveExam [style*="#8cd9ae"] { color: var(--primary) !important; }
+html[data-design="winter"][data-season] #profile > .profile-header { border-color: var(--border) !important; }
+html[data-design="winter"] #profile .wood-profile-identity .p-job { background: var(--pri-dim); }
+html[data-design="winter"][data-season] #profile .profile-header .btn-ghost { border-color: var(--border) !important; }
+html[data-design="winter"] #bank .kp-savings-summary { border-color: var(--border); }
+html[data-design="winter"] .wood-chart-bars .wood-in { background: #8ac8f2; }
+html[data-design="winter"] .v8-delivery-hero {
+  background: linear-gradient(90deg, #0b1726ed, #0b172655), var(--winter-delivery) center / cover;
+}
+html[data-design="winter"] .v8-delivery-hero :is(h2,p) { color: var(--text); }
+
+/* Keep the subscription cards distinct within the same winter palette. */
+html[data-design="winter"][data-season] #subscription .plan-plus { --plan-accent: #ffd298; }
+html[data-design="winter"][data-season] #subscription .plan-ultra { --plan-accent: #a4dcff; }
+html[data-design="winter"][data-season] #subscription .plan-prime { --plan-accent: #e1c4ff; }
+html[data-design="winter"][data-season] #subscription .subscription-plan {
+  background: radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--plan-accent) 27%, transparent), transparent 52%),
+              var(--wood-panel) !important;
+  border-color: color-mix(in srgb, var(--plan-accent) 48%, transparent) !important;
+  box-shadow: inset 0 1px var(--winter-glint), var(--shadow) !important;
+}
+html[data-design="winter"] #subscription .subscription-skin-hint {
+  background: color-mix(in srgb, var(--plan-accent) 10%, transparent);
+  color: var(--text);
+}
+html[data-design="winter"][data-season] #subscription .subscription-plan > button[id^="btnBuy"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--plan-accent) 31%, #233752), #1c2f48) !important;
+  color: var(--text) !important;
+}
+
+/* Home uses the catalogue groups produced by the existing UI. */
+html[data-design="winter"] #home {
+  max-width: 1290px;
+  margin-inline: auto;
+}
+html[data-design="winter"][data-season] #home .home-hero {
+  min-height: clamp(275px, 24vw, 350px);
+  grid-template-columns: minmax(0,1fr) clamp(158px,18vw,235px);
+  background: linear-gradient(90deg, #071322ef, #0917299c 34%, #0a192a30 64%, #09172945),
+              var(--winter-hero) center 57% / cover no-repeat !important;
+  border-color: #b7d6f463 !important;
+  box-shadow: inset 0 0 42px #a9c8e11a, 0 18px 42px #02091570;
+}
+html[data-design="winter"] #home .home-hero::after { background: var(--winter-frost); }
+html[data-design="winter"] #home .hero-person { position: relative; align-self: center; }
+html[data-design="winter"] #home .hero-avatar {
+  background: var(--surface);
+  border-color: #c0dcf4b5;
+}
+html[data-design="winter"] #home .hero-welcome,
+html[data-design="winter"] #home .hero-name {
+  color: var(--text);
+  text-shadow: 0 3px 18px #02101c;
+}
+html[data-design="winter"] #home .hero-role {
+  color: var(--text);
+  background: #213752ce;
+  border-color: #a7c5e248;
+}
+html[data-design="winter"][data-season] #home .home-hero .stat-box {
+  background: linear-gradient(150deg, #314962be, #111c2fe0) !important;
+  border-color: #aac4e153 !important;
+}
+html[data-design="winter"] #home .home-hero :is(.sl,.sv) { color: var(--text); }
+html[data-design="winter"] #home .home-hero .sl { font-size: 12px; }
+html[data-design="winter"] #home .service-catalog { gap: clamp(12px, 1.55vw, 23px); }
+html[data-design="winter"][data-season] #home .service-group {
+  background: var(--winter-chrome) !important;
+  padding: clamp(12px, 1.45vw, 22px);
+}
+html[data-design="winter"] #home .service-group-heading { border-color: var(--border); }
+html[data-design="winter"] #home .service-group-heading p { color: var(--muted); }
+html[data-design="winter"] #home .quick-card { --tile-art: var(--winter-frost); }
+html[data-design="winter"] #home .quick-card[onclick*="'market'"] { --tile-art: var(--winter-photo-shade), var(--winter-shop); }
+html[data-design="winter"] #home .quick-card[onclick*="'taxi'"] { --tile-art: var(--winter-photo-shade), var(--winter-road); }
+html[data-design="winter"] #home .quick-card[onclick*="'deliveryOrderPage'"] { --tile-art: var(--winter-photo-shade), var(--winter-delivery); }
+html[data-design="winter"] #home .quick-card[onclick*="'jobs'"] { --tile-art: linear-gradient(90deg, #132339fa 38%, #11203866), var(--winter-work); }
+html[data-design="winter"] #home .quick-card[onclick*="'hospital'"] { --tile-art: radial-gradient(ellipse at 90% 15%, #a5c9f345, transparent 70%); }
+html[data-design="winter"] #home .quick-card[onclick*="'kEducation'"] { --tile-art: radial-gradient(ellipse at 0 100%, #7eabd246, transparent 70%); }
+html[data-design="winter"] #home .quick-card[onclick*="'autoSchool'"] { --tile-art: linear-gradient(128deg, transparent 45%, #bddafa1f 100%); }
+html[data-design="winter"] #home .quick-card[onclick*="'kveExam'"] { --tile-art: radial-gradient(ellipse at 100% 0, #b5c6eb3d, transparent 44%); }
+html[data-design="winter"] #home .quick-card[onclick*="'ratings'"] { --tile-art: radial-gradient(ellipse at 96% 85%, #dca76c2d, transparent 60%); }
+html[data-design="winter"] #home .quick-card[onclick*="'deputySession'"] { --tile-art: linear-gradient(155deg, #b3d7fa24, transparent 60%); }
+html[data-design="winter"] #home .quick-card[href*="kapanigpt"] { --tile-art: radial-gradient(ellipse at 15% 0, #83baff49, transparent 52%); }
+html[data-design="winter"] #home .quick-card[href*="kapanipride"] { --tile-art: radial-gradient(ellipse at 90% 20%, #b282b137, transparent 62%); }
+
+html[data-design="winter"][data-season] #home :is(.service-tiles, .quick-grid) > .quick-card {
+  background: var(--tile-art) center / cover no-repeat, var(--wood-raised) !important;
+  border-color: var(--border) !important;
+  box-shadow: inset 0 1px var(--winter-glint) !important;
+}
+html[data-design="winter"] #home .service-group:first-child .quick-card { min-height: clamp(143px, 14vw, 188px); }
+html[data-design="winter"][data-season] #home .quick-card .qico {
+  background: #294660dc !important;
+  color: var(--primary) !important;
+  border-color: #a9d3fa52;
+}
+html[data-design="winter"][data-season] #home .quick-card .qlbl { color: var(--text) !important; }
+html[data-design="winter"][data-season] #home .quick-card .qsub { color: #d7e3f2 !important; }
+html[data-design="winter"][data-season] #home .quick-card:hover { border-color: #aad7f7ad !important; }
+html[data-design="winter"] #home .quick-card::after { color: var(--primary); }
+html[data-design="winter"][data-season] #home :is(.home-help-row,.home-map-details) { background: var(--wood-panel) !important; }
+html[data-design="winter"][data-season] #home .home-map-details {
+  background: linear-gradient(90deg, #111f34f7 36%, #11203880), var(--winter-square) center 48% / cover !important;
+}
+html[data-design="winter"] #home :is(.home-help-row strong,.home-map-details summary) { color: var(--text); }
+html[data-design="winter"] #home :is(.home-help-row small,.home-map-details summary::marker) { color: var(--muted); }
+
+/* Boot screen and sign-in, retaining all existing fields and status hooks. */
+html[data-design="winter"] #loadingOverlay {
+  background: linear-gradient(165deg, #050e1ac9, #08132588 44%, #030915ec),
+              var(--winter-wall) center / cover no-repeat !important;
+}
+html[data-design="winter"] #loadingOverlay::before {
+  background: radial-gradient(ellipse at 50% 40%, #87c6ff26, transparent 46%);
+}
+html[data-design="winter"] #loadingOverlay .lo-logo {
+  width: clamp(150px, 33vh, 236px);
+  height: clamp(150px, 35vh, 250px);
+  background: url("winter/tree.webp") center 55% / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 49% 51%, #000 64%, transparent);
+  mask-image: radial-gradient(ellipse 49% 51%, #000 64%, transparent);
+  animation: loTitle .65s ease both;
+}
+html[data-design="winter"] #loadingOverlay :is(.lo-pine, .lo-halo) { visibility: hidden; }
+html[data-design="winter"] #loadingOverlay .lo-title { color: var(--text); }
+html[data-design="winter"] #loadingOverlay :is(.lo-sub,.lo-status) { color: var(--muted); }
+html[data-design="winter"] #loadingOverlay .lo-bar-wrap { background: #b5d6f444; }
+html[data-design="winter"] #loadingOverlay .lo-bar {
+  background: linear-gradient(90deg, #70aad9, #d9f0ff, #f4cd95);
+  box-shadow: 0 0 16px #b3dcffaa;
+}
+html[data-design="winter"] #kapaniBootError { background: #0b1728 !important; color: var(--text) !important; }
+
+html[data-design="winter"] #authSection.active {
+  background: #101f32d9;
+  border-color: #a2c9ed5c !important;
+  box-shadow: 0 28px 70px #020711a0, inset 0 1px var(--winter-glint);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html[data-design="winter"] #authSection .logo-card {
+  background: var(--winter-hero) center / cover no-repeat !important;
+}
+html[data-design="winter"] #authSection .logo-card::after {
+  background: linear-gradient(0deg, #071322f3, #10204011 75%);
+}
+html[data-design="winter"] #authSection .auth-slides { display: none; }
+html[data-design="winter"][data-season] #authSection > .auth-card { background: var(--winter-frost), var(--winter-chrome) !important; }
+html[data-design="winter"] #authSection :is(.logo-title,.logo-sub) { color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; }
+html[data-design="winter"] #authSection .auth-mode-tabs { background: #101f32a6; border-color: var(--border); }
+html[data-design="winter"] #authSection .auth-mode-tab { color: var(--muted); }
+html[data-design="winter"][data-season] #authSection .auth-mode-tab.is-active {
+  background: var(--wood-raised) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+html[data-design="winter"][data-season] #authSection .auth-submit {
+  background: var(--wood-action) !important;
+  border-color: #8bbceda3 !important;
+  box-shadow: inset 0 1px var(--winter-glint), 0 4px 13px #050e1e88 !important;
+}
+html[data-design="winter"] #authSection :is(input,.auth-password-toggle) { color: var(--text) !important; }
+html[data-design="winter"] #authSection input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px #a8dcff20 !important; }
+
+@media (max-width: 900px) {
+  html[data-design="winter"] #home .home-hero .stats-row { grid-column: auto; }
+}
+@media (max-width: 720px) {
+  html[data-design="winter"][data-season] { --winter-wall: url("winter/backdrop-mobile.webp"); }
+  html[data-design="winter"][data-season] #home .home-hero {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 285px;
+    background-image: linear-gradient(90deg, #091625df, #0c1c3655), var(--winter-hero) !important;
+    background-position: center, 62% center !important;
+  }
+  html[data-design="winter"] #home .hero-person { gap: 12px; }
+  html[data-design="winter"] #home .home-hero .sl { font-size: 9px; }
+  html[data-design="winter"] #home .service-group:first-child .quick-card { min-height: 123px; }
+  html[data-design="winter"] #gHeader .brand-lockup { flex-direction: row; }
+  html[data-design="winter"] :is(#gHeader, #bottomNav) {
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="winter"] #loadingOverlay .lo-logo { animation: none; }
+  html[data-design="winter"] #home .quick-card { transition: none; }
+}
