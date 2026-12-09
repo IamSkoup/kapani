@@ -514,12 +514,16 @@ html[data-design="winter"] #authSection .auth-slides { display: none; }
 html[data-design="winter"][data-season] #authSection > .auth-card { background: var(--winter-frost), var(--winter-chrome) !important; }
 html[data-design="winter"] #authSection :is(.logo-title,.logo-sub) { color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; }
 html[data-design="winter"] #authSection .auth-mode-tabs { background: #101f32a6; border-color: var(--border); }
+html[data-design="winter"] #authSection .auth-mode-tabs::before {
+  box-sizing: border-box;
+  background: var(--wood-raised);
+  border-color: var(--border);
+  box-shadow: inset 0 1px var(--winter-glint);
+}
 html[data-design="winter"] #authSection .auth-mode-tab { color: var(--muted); }
-html[data-design="winter"][data-season] #authSection .auth-mode-tab.is-active {
-  background: var(--wood-raised) !important;
-  color: var(--text) !important;
-  border-color: var(--border) !important;
-  box-shadow: inset 0 0 0 1px var(--border);
+html[data-design="winter"] #authSection .auth-mode-tab.is-active {
+  color: var(--text);
+  text-shadow: 0 0 16px #a7d8ff33;
 }
 html[data-design="winter"][data-season] #authSection .auth-submit {
   background: var(--wood-action) !important;
